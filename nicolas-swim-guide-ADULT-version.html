@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nicolas's Swimming Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #f8f4ea;
+    --cream-deep: #ede5d0;
+    --pool-blue: #2a8eb6;
+    --pool-blue-dark: #1c5670;
+    --pool-deep: #0f3a4f;
+    --aqua: #5fc4d4;
+    --aqua-light: #b8e4ec;
+    --sun: #f5c542;
+    --sun-deep: #d4a020;
+    --coral: #ff8266;
+    --coral-deep: #d65a40;
+    --tile-white: #f0f8fb;
+    --line-white: #fff8e8;
+    --ink: #1a2d3a;
+    --ink-soft: #4a6072;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    background-image: 
+      radial-gradient(circle at 20% 10%, rgba(95,196,212,0.10), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(245,197,66,0.08), transparent 40%);
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif; color: var(--ink); line-height:1.15;}
+  h1{font-size:clamp(2.2rem, 5vw, 3.6rem); font-weight:800; letter-spacing:-0.02em;}
+  h2{font-size:clamp(1.6rem, 3.5vw, 2.4rem); font-weight:700; letter-spacing:-0.015em;}
+  h3{font-size:clamp(1.2rem, 2.5vw, 1.5rem); font-weight:700;}
+  h4{font-size:1.05rem; font-weight:700; color: var(--pool-blue-dark);}
+  p{margin: 0 0 0.85em 0;}
+  a{color: var(--pool-blue-dark); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;}
+  a:hover{color: var(--pool-deep);}
+
+  /* TOP BANNER */
+  .top-banner{
+    background: linear-gradient(135deg, var(--pool-blue), var(--pool-deep));
+    color: var(--cream);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-banner::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 80%, rgba(95,196,212,0.4), transparent 60%),
+      radial-gradient(ellipse at 70% 20%, rgba(245,197,66,0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .top-banner h1{color: var(--cream); position: relative;}
+  .top-banner .sub{
+    color: var(--aqua-light);
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-top: 0.5rem;
+    position: relative;
+  }
+  .ball-icon{
+    display: inline-block;
+    width: 38px; height: 38px;
+    background: radial-gradient(circle at 30% 30%, var(--aqua), var(--pool-blue-dark));
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-left: 0.4rem;
+    box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px var(--pool-blue-dark);
+    position: relative;
+  }
+  .ball-icon::before, .ball-icon::after{
+    content:'';
+    position: absolute;
+    background: var(--line-white);
+    opacity: 0.7;
+  }
+  .ball-icon::before{
+    width: 90%; height: 2px;
+    top: 50%; left: 5%;
+    transform: rotate(-12deg);
+  }
+  .ball-icon::after{
+    width: 90%; height: 2px;
+    top: 50%; left: 5%;
+    transform: rotate(12deg);
+  }
+
+  /* TAB NAVIGATION */
+  nav.tabs{
+    background: var(--cream-deep);
+    border-bottom: 3px solid var(--pool-blue);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-list{
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+  .tab-btn{
+    background: transparent;
+    border: none;
+    padding: 0.95rem 0.9rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover{color: var(--pool-blue-dark); background: rgba(95,196,212,0.12);}
+  .tab-btn.active{
+    color: var(--pool-deep);
+    border-bottom-color: var(--sun);
+    background: var(--cream);
+  }
+
+  main{max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem;}
+
+  .panel{display:none; animation: fadeIn 0.4s ease;}
+  .panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-intro{
+    background: var(--cream-deep);
+    border-left: 4px solid var(--coral);
+    padding: 1.4rem 1.6rem;
+    border-radius: 0 14px 14px 0;
+    margin-bottom: 2rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  /* CARDS */
+  .card-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.1rem;
+    margin: 1.2rem 0;
+  }
+  .card{
+    background: var(--cream-deep);
+    border-radius: 18px;
+    padding: 1.4rem;
+    border: 2px solid transparent;
+    transition: transform 0.18s, box-shadow 0.18s;
+    box-shadow: 0 1px 3px rgba(15,58,79,0.05);
+  }
+  .card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(42,142,182,0.12);
+    border-color: var(--aqua-light);
+  }
+  .card-icon{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--aqua), var(--pool-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 0.9rem;
+  }
+  .card h3{margin-bottom: 0.5rem;}
+  .card .summary{color: var(--ink-soft); font-size: 0.96rem;}
+
+  /* CUE CHIP */
+  .cue{
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--pool-blue-dark);
+    margin-top: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(95, 196, 212, 0.18);
+    border-left: 3px solid var(--aqua);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.35;
+  }
+  .cue::before{
+    content: '💬';
+    margin-right: 0.4rem;
+    font-style: normal;
+  }
+  .legend-item .cue, .warmup-item .cue{
+    font-size: 0.84rem;
+    margin-top: 0.4rem;
+    padding: 0.3rem 0.6rem;
+  }
+  .blk-cue{
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--coral-deep);
+    margin-top: 0.25rem;
+  }
+  .blk-cue::before{
+    content: '💬 ';
+    font-style: normal;
+  }
+
+  /* VIDEO LINKS */
+  .video-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--coral);
+    color: var(--cream);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.9rem;
+    box-shadow: 0 2px 6px rgba(214,90,64,0.25);
+    transition: transform 0.15s;
+  }
+  .video-link:hover{
+    transform: translateY(-1px);
+    color: var(--cream);
+    background: var(--coral-deep);
+  }
+  .wk-vid{
+    display: inline-block;
+    background: var(--cream);
+    color: var(--coral-deep);
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--coral);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.7rem;
+  }
+  .wk-vid:hover{background: var(--coral); color: var(--cream);}
+  .game-vid{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+    background: transparent;
+    color: var(--coral-deep);
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--coral);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .game-vid:hover{background: var(--coral); color: var(--cream);}
+
+  /* POOL DIAGRAM */
+  .pool-wrap{
+    background: var(--cream-deep);
+    padding: 1.5rem;
+    border-radius: 18px;
+    margin: 1rem 0 2rem;
+  }
+  .pool-wrap svg{width:100%; height:auto; max-height:420px; display:block;}
+  .pool-svg .pool-bg{fill: #2a8eb6;}
+  .pool-svg .lane-line{stroke: var(--line-white); stroke-width: 2; fill: none; stroke-dasharray: 3,3;}
+  .pool-svg .pool-edge{stroke: var(--cream); stroke-width: 4; fill: none;}
+  .pool-svg .label{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--cream);
+  }
+  .legend-item{
+    background: var(--cream-deep);
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--aqua);
+  }
+  .legend-item strong{
+    color: var(--pool-blue-dark);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .court-legend{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.7rem;
+  }
+
+  /* FORMAT BLOCKS */
+  .format-card{
+    background: var(--cream-deep);
+    border-radius: 20px;
+    padding: 1.6rem;
+    margin: 1.2rem 0;
+    border-top: 5px solid var(--aqua);
+  }
+  .format-card.fmt-A{border-top-color: var(--aqua);}
+  .format-card.fmt-B{border-top-color: var(--sun);}
+  .format-card.fmt-C{border-top-color: var(--coral);}
+  .format-card.fmt-D{border-top-color: #6b4f8f;}
+  .format-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .format-pill{
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    background: var(--aqua);
+    color: var(--pool-deep);
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+  .fmt-A .format-pill{background: var(--aqua); color: var(--pool-deep);}
+  .fmt-B .format-pill{background: var(--sun); color: var(--pool-deep);}
+  .fmt-C .format-pill{background: var(--coral); color: var(--cream);}
+  .fmt-D .format-pill{background: #6b4f8f; color: var(--cream);}
+
+  .format-versions{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 720px){
+    .format-versions{grid-template-columns: 1fr;}
+  }
+  .version-block{
+    background: var(--cream);
+    padding: 1.1rem 1.2rem;
+    border-radius: 14px;
+  }
+  .version-block h4{
+    color: var(--pool-blue-dark);
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .version-block .duration{
+    background: var(--pool-blue-dark);
+    color: var(--cream);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .block-list{list-style: none; padding: 0; margin: 0;}
+  .block-list li{
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--cream-deep);
+    display: flex;
+    gap: 0.7rem;
+  }
+  .block-list li:last-child{border-bottom: none;}
+  .blk-time{
+    background: var(--cream-deep);
+    color: var(--ink-soft);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    height: fit-content;
+    min-width: 48px;
+    text-align: center;
+  }
+  .blk-name{
+    font-weight: 700;
+    color: var(--pool-deep);
+    font-size: 0.94rem;
+  }
+  .blk-desc{
+    display: block;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+  }
+
+  /* WEEK PROGRAM CALENDAR */
+  .phase-header{
+    background: linear-gradient(135deg, var(--pool-blue), var(--pool-deep));
+    color: var(--cream);
+    padding: 1.2rem 1.5rem;
+    border-radius: 14px;
+    margin: 2rem 0 1rem;
+  }
+  .phase-header h3{color: var(--cream); margin-bottom: 0.3rem;}
+  .phase-header p{margin: 0; color: var(--aqua-light); font-family: 'Fraunces', serif; font-style: italic;}
+  .week-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+  }
+  .week-card{
+    background: var(--cream-deep);
+    padding: 0.95rem 1.1rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--aqua);
+  }
+  .week-card.fmt-A{border-left-color: var(--aqua);}
+  .week-card.fmt-B{border-left-color: var(--sun);}
+  .week-card.fmt-C{border-left-color: var(--coral);}
+  .week-card.fmt-D{border-left-color: #6b4f8f;}
+  .wk-num{
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--coral-deep);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .fmt-pill{
+    padding: 0.05rem 0.45rem;
+    border-radius: 5px;
+    font-size: 0.7rem;
+  }
+  .fmt-pill.A{background: var(--aqua); color: var(--pool-deep);}
+  .fmt-pill.B{background: var(--sun); color: var(--pool-deep);}
+  .fmt-pill.C{background: var(--coral); color: var(--cream);}
+  .fmt-pill.D{background: #6b4f8f; color: var(--cream);}
+  .week-card h4{
+    color: var(--pool-deep);
+    margin: 0.15rem 0 0.4rem;
+    font-size: 1rem;
+  }
+  .week-card p{margin: 0; font-size: 0.86rem; color: var(--ink-soft);}
+
+  /* WARMUP MENU */
+  .warmup-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 2rem;
+  }
+  .warmup-item{
+    background: var(--cream-deep);
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--sun);
+  }
+  .warmup-item h4{
+    color: var(--pool-blue-dark);
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+  .warmup-item p{margin: 0; font-size: 0.86rem; color: var(--ink-soft);}
+
+  /* PULL QUOTES */
+  .pull-quote{
+    background: linear-gradient(135deg, var(--pool-blue-dark), var(--pool-deep));
+    color: var(--cream);
+    padding: 1.6rem 2rem;
+    border-radius: 16px;
+    margin: 2rem 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    text-align: center;
+    position: relative;
+  }
+  .pull-quote::before, .pull-quote::after{
+    content: '"';
+    color: var(--sun);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 0.4;
+  }
+  .pull-quote::before{margin-right: 0.4rem;}
+  .pull-quote::after{margin-left: 0.4rem;}
+
+  /* SOCIAL STORY */
+  .story-page{
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    background: var(--cream-deep);
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin: 1rem 0;
+  }
+  .story-page .img{
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--aqua), var(--pool-blue));
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+  }
+  .story-page .text{
+    font-size: 1.2rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+  }
+  .story-num{
+    display: block;
+    font-size: 0.78rem;
+    color: var(--coral-deep);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+  }
+
+  /* SONG CARDS */
+  .song-card{
+    background: linear-gradient(135deg, #fffaeb, var(--cream));
+    border: 2px solid var(--cream-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .song-card .song-id{
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    font-family: 'Courier New', monospace;
+    margin-top: 0.5rem;
+    opacity: 0.65;
+  }
+  .play-button{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, var(--pool-blue), var(--pool-blue-dark));
+    color: var(--cream);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.8rem;
+    box-shadow: 0 3px 10px rgba(42,142,182,0.25);
+  }
+  .play-button:hover{
+    color: var(--sun);
+  }
+  .play-button .icon{
+    font-size: 1.05rem;
+    background: var(--sun);
+    color: var(--pool-deep);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .song-add{
+    background: var(--cream-deep);
+    border: 2.5px dashed var(--pool-blue);
+    border-radius: 18px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+  .song-add ol{
+    text-align: left;
+    margin: 0.8rem 0 0 1.2rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .song-uses{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+  .song-use{
+    background: var(--tile-white);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--sun);
+  }
+  .song-use h4{font-size: 0.95rem; margin-bottom: 0.2rem;}
+  .song-use p{font-size: 0.86rem; color: var(--ink-soft); margin: 0;}
+
+  /* RESOURCES */
+  .resource-block{
+    background: var(--cream-deep);
+    padding: 1.5rem 1.7rem;
+    border-radius: 16px;
+    margin: 1rem 0;
+  }
+  .resource-block h3{
+    color: var(--pool-blue-dark);
+    margin-bottom: 0.7rem;
+    border-bottom: 2px solid var(--aqua);
+    padding-bottom: 0.5rem;
+  }
+  .resource-block ul{
+    margin: 0.6rem 0 0 1.2rem;
+    color: var(--ink-soft);
+  }
+  .resource-block ul li{margin-bottom: 0.4rem;}
+
+  /* Print friendly */
+  @media print{
+    .tabs{display:none}
+    .panel{display:block !important; page-break-after: always;}
+    body{background: white;}
+  }
+
+  @media (max-width: 640px){
+    main{padding: 1.25rem 0.85rem 3rem;}
+    .top-banner{padding: 1.5rem 1rem;}
+    .story-page{flex-direction:column; text-align:center; padding: 1.4rem 1.1rem;}
+    .story-page .text{font-size: 1.1rem;}
+  }
+
+/* In-app Suno song manager */
+.user-songs-section { margin: 1rem 0 1.5rem; }
+.add-song-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #4a90b8, #2c6a8d);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
+.add-song-btn:hover { transform: translateY(-1px); }
+.add-song-btn:active { transform: translateY(1px); }
+.user-songs-empty {
+  margin-top: 0.7rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.song-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+.song-modal-overlay[hidden] { display: none !important; }
+.song-modal-box {
+  background: var(--cream, #f8f4ea);
+  padding: 1.5rem;
+  border-radius: 18px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+.song-modal-box h3 { margin: 0 0 1rem; }
+.song-modal-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0.6rem 0 0.3rem;
+  color: var(--ink-soft, #555);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.song-modal-box input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--cream-deep, #ddd);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+  background: #fff;
+}
+.song-modal-box input:focus {
+  outline: none;
+  border-color: #888;
+}
+.song-modal-hint {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0.3rem 0 0;
+}
+.song-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1.3rem;
+}
+.song-modal-btn {
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.song-modal-btn.cancel { background: var(--cream-deep, #eee); color: var(--ink, #333); }
+.song-modal-btn.save  { background: linear-gradient(135deg, #4a90b8, #2c6a8d); color: #fff; }
+.song-card-remove {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  background: none;
+  border: none;
+  color: var(--ink-soft, #888);
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+  padding: 0;
+}
+.song-card-remove:hover { color: #c73e3a; }
+
+</style>
+</head>
+<body>
+
+<header class="top-banner">
+  <h1>Nicolas's Swimming Playbook <span class="ball-icon"></span></h1>
+  <p class="sub">A picture guide to the strokes, the pool, the safety, and the joy of the water.</p>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tab-list" role="tablist">
+    <button class="tab-btn active" data-tab="welcome">🏁 Start Here</button>
+    <button class="tab-btn" data-tab="pool">🏊 The Pool</button>
+    <button class="tab-btn" data-tab="rules">📋 Rules &amp; Safety</button>
+    <button class="tab-btn" data-tab="skills">🌊 Skills &amp; Strokes</button>
+    <button class="tab-btn" data-tab="program">📅 Lesson Plans</button>
+    <button class="tab-btn" data-tab="games">🎮 Fun Games</button>
+    <button class="tab-btn" data-tab="story">📖 Swim Story</button>
+    <button class="tab-btn" data-tab="songs">🎵 Swim Songs</button>
+    <button class="tab-btn" data-tab="parents">💡 For Parents</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- WELCOME -->
+<section class="panel active" id="welcome">
+  <div class="section-intro">
+    Welcome, Nicolas. You already know how to float. You can kick. You're learning the strokes. Now we're going to learn <em>the whole game</em> — what every part of the pool is for, the names of every stroke, how to breathe with rhythm, how to be safe in the water. Take your time. Look at the pictures. Watch a video. Try a drill. Swimming is not about being fast. It's about getting curious, working the process, and finding joy in the water. And the best part — swimming is something you can love and do your whole life.
+  </div>
+
+  <h2>What's inside this playbook</h2>
+  <div class="card-grid" style="margin-top:1.2rem">
+    <div class="card">
+      <div class="card-icon">🏊</div>
+      <h3>The Pool</h3>
+      <p class="summary">A picture map of the pool with every part named — the lane lines, the wall, the deep end, the gutter.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Rules &amp; Safety</h3>
+      <p class="summary">10 simple pool rules. One picture for each. Watch a short video to see it in action.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌊</div>
+      <h3>Skills &amp; Strokes</h3>
+      <p class="summary">Freestyle, backstroke, breaststroke, butterfly. How to kick, how to pull, how to breathe.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Lesson Plans</h3>
+      <p class="summary">Four lesson formats that roll in over the year — one at a time. Same predictable shape every time, so what's inside can stay fresh. 30-min and 60-min versions for Daddy and Coach.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <h3>Fun Games</h3>
+      <p class="summary">12 silly, challenging, joyful games to play with Daddy or Coach when practice needs a smile.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Your Swim Story</h3>
+      <p class="summary">A picture story about going to swim practice — what to expect, what to do, what to feel.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎵</div>
+      <h3>Swim Songs</h3>
+      <p class="summary">Custom Suno songs made just for you. Listen before practice to get ready, or after a great swim to celebrate. Add new ones anytime.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    Every great swimmer was once a beginner who wasn't afraid to put their face in the water.
+  </div>
+</section>
+
+<!-- POOL -->
+<section class="panel" id="pool">
+  <div class="section-intro">
+    Every part of the pool has a name and a job. The pool is like a map. Once you know the map, the swim makes sense.
+  </div>
+
+  <div class="pool-wrap">
+    <svg class="pool-svg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" aria-label="Swimming pool diagram">
+      <!-- Background deck -->
+      <rect x="0" y="0" width="800" height="420" fill="#d4c8a8"/>
+      <!-- Pool water -->
+      <rect x="50" y="60" width="700" height="300" class="pool-bg" rx="3"/>
+      <!-- Pool edge -->
+      <rect x="50" y="60" width="700" height="300" class="pool-edge"/>
+      <!-- Lane lines (4 lanes — 3 dividers) -->
+      <line x1="50" y1="135" x2="750" y2="135" class="lane-line"/>
+      <line x1="50" y1="210" x2="750" y2="210" class="lane-line"/>
+      <line x1="50" y1="285" x2="750" y2="285" class="lane-line"/>
+      <!-- T-marks at each end (cross marks showing the wall is near) -->
+      <line x1="80" y1="87" x2="80" y2="107" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="70" y1="97" x2="90" y2="97" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="80" y1="312" x2="80" y2="332" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="70" y1="322" x2="90" y2="322" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="720" y1="87" x2="720" y2="107" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="710" y1="97" x2="730" y2="97" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="720" y1="312" x2="720" y2="332" stroke="#fff8e8" stroke-width="2"/>
+      <line x1="710" y1="322" x2="730" y2="322" stroke="#fff8e8" stroke-width="2"/>
+      <!-- Backstroke flags (5 m line) -->
+      <line x1="120" y1="60" x2="120" y2="55" stroke="#f5c542" stroke-width="2"/>
+      <line x1="680" y1="60" x2="680" y2="55" stroke="#f5c542" stroke-width="2"/>
+      <text x="120" y="48" text-anchor="middle" class="label" fill="#1a2d3a" font-size="9">FLAGS</text>
+      <text x="680" y="48" text-anchor="middle" class="label" fill="#1a2d3a" font-size="9">FLAGS</text>
+      <!-- Lane numbers -->
+      <text x="35" y="102" text-anchor="middle" class="label" font-size="16" fill="#1a2d3a">1</text>
+      <text x="35" y="177" text-anchor="middle" class="label" font-size="16" fill="#1a2d3a">2</text>
+      <text x="35" y="252" text-anchor="middle" class="label" font-size="16" fill="#1a2d3a">3</text>
+      <text x="35" y="327" text-anchor="middle" class="label" font-size="16" fill="#1a2d3a">4</text>
+      <!-- Labels -->
+      <text x="80" y="35" text-anchor="middle" class="label" fill="#1a2d3a" font-size="13">START WALL</text>
+      <text x="80" y="395" text-anchor="middle" class="label" fill="#1a2d3a" font-size="13">START WALL</text>
+      <text x="720" y="35" text-anchor="middle" class="label" fill="#1a2d3a" font-size="13">TURN WALL</text>
+      <text x="720" y="395" text-anchor="middle" class="label" fill="#1a2d3a" font-size="13">TURN WALL</text>
+      <text x="400" y="35" text-anchor="middle" class="label" fill="#1a2d3a" font-size="12" font-style="italic">SHALLOW END (where you can stand)</text>
+      <text x="400" y="395" text-anchor="middle" class="label" fill="#1a2d3a" font-size="12" font-style="italic">DEEP END (always with a grown-up)</text>
+      <text x="200" y="177" text-anchor="middle" class="label" font-size="14">LANE</text>
+      <text x="500" y="177" text-anchor="middle" class="label" font-size="14">LANE</text>
+      <!-- Gutter -->
+      <text x="400" y="73" text-anchor="middle" class="label" font-size="10">⟵ GUTTER ⟶</text>
+    </svg>
+  </div>
+
+  <h3 style="margin: 1.2rem 0 0.7rem">The parts of the pool</h3>
+  <div class="court-legend">
+    <div class="legend-item"><strong>The wall</strong> Where you start. Where you push off. Where you finish. Always know where the wall is.<span class="cue">"Wall is home."</span></div>
+    <div class="legend-item"><strong>Lane lines</strong> The floating ropes that split the pool into lanes. They keep swimmers from bumping into each other.<span class="cue">"My lane. My space."</span></div>
+    <div class="legend-item"><strong>The gutter</strong> The trough at the edge that catches splash. Great place to hold on if you need a break.<span class="cue">"My rest spot."</span></div>
+    <div class="legend-item"><strong>Shallow end</strong> Where your feet can touch the bottom. The safe place to learn new things.<span class="cue">"Where I can stand."</span></div>
+    <div class="legend-item"><strong>Deep end</strong> Where your feet can't touch. Only with a grown-up. Only when ready.<span class="cue">"Always with a grown-up."</span></div>
+    <div class="legend-item"><strong>Backstroke flags</strong> Colorful flags hanging across the pool 5 yards from each wall. They warn backstrokers the wall is near.<span class="cue">"5 strokes to the wall."</span></div>
+    <div class="legend-item"><strong>The lane number</strong> Each lane has a number. Coach will tell you which one is yours.<span class="cue">"My number today."</span></div>
+    <div class="legend-item"><strong>The starting block</strong> A platform at the wall where racers dive in. You don't have to use it. The wall is fine.<span class="cue">"I can dive when I'm ready."</span></div>
+    <div class="legend-item"><strong>The black line</strong> The line on the bottom of every lane. Follow it like a road.<span class="cue">"Follow the road."</span></div>
+    <div class="legend-item"><strong>The T-mark</strong> The T at the end of the black line. When you see the T, the wall is right there.<span class="cue">"T means turn."</span></div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">Swimming grows with you</h3>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">Swimming has stages. Each stage teaches different things. You start with the basics and grow into the next. There is no rush. Every great swimmer started where you are.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#5fc4d4,#2a8eb6)">💧</div>
+      <h3>Water Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> how to be friends with the water — float on your back, blow bubbles, put your face in. The pool is your friend, not something to be afraid of.</p>
+      <span class="cue">"Friends with the water."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#f5c542,#d4a020)">🏊</div>
+      <h3>Stroke Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> the four strokes — freestyle, backstroke, breaststroke, butterfly. How to kick, how to pull, how to breathe. Each stroke gets its own time.</p>
+      <span class="cue">"Now I have strokes."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#ff8266,#d65a40)">🐬</div>
+      <h3>Distance Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> how to swim a full lap, then two, then more. How to turn at the wall. How to pace yourself. Endurance shows up.</p>
+      <span class="cue">"Lap by lap."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#6b4f8f,#4a3a6b);color:var(--cream)">🏆</div>
+      <h3>Swimmer Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> the full sport. Practice sets. Maybe a meet. Diving from the block. By now your strokes, your wall, and your spirit are all yours. You're a swimmer for life.</p>
+      <span class="cue">"My water. My way. Forever."</span>
+    </div>
+  </div>
+</section>
+
+<!-- RULES & SAFETY -->
+<section class="panel" id="rules">
+  <div class="section-intro">
+    Pool rules keep everyone safe and make swimming fun. Most rules are about safety. The rest are about being a good lane partner. Once you know them, the pool is your happy place.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🚶</div>
+      <h3>1. Walk on the deck</h3>
+      <p class="summary">The deck is wet and slippery. Always walk. Never run. Even when you're excited.</p>
+      <span class="cue">"Walking feet only."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">👋</div>
+      <h3>2. Always swim with a grown-up</h3>
+      <p class="summary">Never swim alone. A coach, a parent, or a lifeguard must always be watching.</p>
+      <span class="cue">"A grown-up is always watching."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🦺</div>
+      <h3>3. Listen to the lifeguard</h3>
+      <p class="summary">The lifeguard is the boss of the pool. If they say something, you listen right away. Their job is keeping everyone safe.</p>
+      <span class="cue">"Lifeguard is the boss."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤿</div>
+      <h3>4. Enter the pool feet first</h3>
+      <p class="summary">Unless you've been taught to dive, get in feet first. Sit on the edge and slide in, or use the steps.</p>
+      <span class="cue">"Feet first."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛟</div>
+      <h3>5. Stay in the shallow end</h3>
+      <p class="summary">Until you can swim a full lap with confidence, the deep end is for grown-ups. Coach decides when you're ready.</p>
+      <span class="cue">"Where I can stand."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🫧</div>
+      <h3>6. Blow bubbles when your face is in</h3>
+      <p class="summary">If your face is under, breathe OUT through your mouth or nose. This is how you don't get water in your nose.</p>
+      <span class="cue">"Face in, bubbles out."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Bubble breathing</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛣️</div>
+      <h3>7. Stay on your side of the lane</h3>
+      <p class="summary">In a lane, swim down the right side, like cars on a road. The next swimmer comes back on the other side.</p>
+      <span class="cue">"Right side. Like a road."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Lane etiquette</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤚</div>
+      <h3>8. Touch the wall to finish</h3>
+      <p class="summary">Every length ends at the wall. Touch the wall with your hand. That's how you know you made it.</p>
+      <span class="cue">"Touch to finish."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=KCaxZaIZYs8" target="_blank" rel="noopener">▶ Wall touch &amp; turn</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚫</div>
+      <h3>9. No dunking, no pushing</h3>
+      <p class="summary">Never push someone underwater. Never grab someone who's swimming. Even as a joke. Water is not for play-fighting.</p>
+      <span class="cue">"Hands to myself."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool safety basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">😊</div>
+      <h3>10. Be a great lane partner</h3>
+      <p class="summary">Wait your turn. Cheer for others. Say "good swim!" at the end. Swimming is a team sport, even when you swim alone.</p>
+      <span class="cue">"Good swim! High five."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Lane etiquette</a>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    Safety is not a rule that stops the fun. Safety is the reason the fun is possible.
+  </div>
+</section>
+
+<!-- SKILLS & STROKES -->
+<section class="panel" id="skills">
+  <div class="section-intro">
+    Four strokes. Each one is its own special way to move through the water. Some are fast. Some are easy. Some look fancy. They're all yours to learn.
+  </div>
+
+  <h3 style="margin-bottom:0.8rem">The 4 main strokes</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🏊</div>
+      <h3>Freestyle (Front Crawl)</h3>
+      <p class="summary">The fastest stroke. Face down. Arms windmill one at a time. Flutter kick. Turn your head to the side to breathe.</p>
+      <span class="cue">"Reach. Pull. Breathe."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌟</div>
+      <h3>Backstroke</h3>
+      <p class="summary">On your back. Look up at the sky. Arms windmill one at a time, the OTHER way. Flutter kick. The easiest breathing — your face is always up!</p>
+      <span class="cue">"Eyes up. Arms wheel."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Backstroke basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐸</div>
+      <h3>Breaststroke</h3>
+      <p class="summary">Both arms together. Both legs together. Like a frog. Pull, kick, glide. Pop your head up to breathe.</p>
+      <span class="cue">"Pull. Kick. Glide."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke step-by-step</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🦋</div>
+      <h3>Butterfly</h3>
+      <p class="summary">Both arms together OVER the water. Dolphin kick — both legs together, like a tail. The strongest stroke. The wave stroke. Save it for last.</p>
+      <span class="cue">"Wave like a dolphin."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All 4 strokes</a>
+    </div>
+  </div>
+
+  <h3 style="margin:2rem 0 0.8rem">The kicks</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🦵</div>
+      <h3>Flutter Kick</h3>
+      <p class="summary">Small, fast kicks from the hips. Toes pointed. Used for freestyle and backstroke. NOT from the knees.</p>
+      <span class="cue">"Quick toes from the hips."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Kickboard drills</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐸</div>
+      <h3>Frog Kick (Whip Kick)</h3>
+      <p class="summary">Both legs together. Pull heels to your bum. Then kick OUT and AROUND like drawing a circle. Used for breaststroke.</p>
+      <span class="cue">"Heels up. Kick around."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke kick</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐬</div>
+      <h3>Dolphin Kick</h3>
+      <p class="summary">Both legs together. Whole body wave from your chest to your toes. Used for butterfly. Also the underwater kick.</p>
+      <span class="cue">"Wave the whole body."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Dolphin kick demo</a>
+    </div>
+  </div>
+
+  <h3 style="margin:2rem 0 0.8rem">Breathing</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🫧</div>
+      <h3>Bubble Breathing</h3>
+      <p class="summary">When your face is UNDER, breathe OUT — bubbles. When your face comes UP, breathe IN — quick. Out under, in up.</p>
+      <span class="cue">"Bubbles out. Air in."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Bubble breathing</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">↪️</div>
+      <h3>Side Breathing (Freestyle)</h3>
+      <p class="summary">In freestyle, you don't lift your head. You TURN your head to the side. One ear stays in the water. Quick breath, then back down.</p>
+      <span class="cue">"One ear in. Quick breath."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle breathing</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">⬆️</div>
+      <h3>Up Breathing (Breaststroke &amp; Fly)</h3>
+      <p class="summary">In breaststroke and butterfly, your head pops STRAIGHT up. Just enough to breathe. Then back down quick.</p>
+      <span class="cue">"Pop up. Quick breath. Back down."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke breathing</a>
+    </div>
+  </div>
+
+  <h3 style="margin:2rem 0 0.8rem">Body Position &amp; Streamline</h3>
+  <div class="card">
+    <p><strong>Streamline is the magic position:</strong></p>
+    <ul style="margin-left:1.2rem; margin-top:0.5rem">
+      <li>Arms stretched UP above your head, hands on top of each other.</li>
+      <li>Squeeze your arms against your ears.</li>
+      <li>Body is one long arrow.</li>
+      <li>Toes pointed.</li>
+    </ul>
+    <span class="cue">"Pencil shape. Arms hug ears."</span>
+    <a class="video-link" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline &amp; kickboard</a>
+  </div>
+
+  <h3 style="margin:2rem 0 0.8rem">The Five Steps of Every Lap</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Push Off</h3>
+      <p class="summary">Feet on the wall. Push hard. Streamline shape.</p>
+      <span class="cue">"Push and squeeze."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Glide</h3>
+      <p class="summary">Don't move yet. Just glide in streamline. Let the push do the work.</p>
+      <span class="cue">"Let the wall help."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Kick</h3>
+      <p class="summary">Start kicking before your arms. Kicks come first.</p>
+      <span class="cue">"Feet first."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">4️⃣</div>
+      <h3>Stroke</h3>
+      <p class="summary">Now your arms. Reach far. Pull through. Smooth.</p>
+      <span class="cue">"Long arms."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">5️⃣</div>
+      <h3>Touch</h3>
+      <p class="summary">When you see the T on the bottom, the wall is right there. Touch with your hand.</p>
+      <span class="cue">"T means touch."</span>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON PLANS -->
+<section class="panel" id="program">
+  <div class="section-intro">
+    The structure stays the same so Nicolas can predict what's coming. The content inside the structure changes so it never gets boring. Four lesson formats roll in over the year — one at a time, never all at once. Each format scales to a 60-min lesson with Coach or a 30-min practice with Daddy.
+  </div>
+
+  <h2 style="margin-bottom:1rem">The Four Lesson Formats</h2>
+
+  <!-- FORMAT A -->
+  <div class="format-card fmt-A">
+    <div class="format-header">
+      <h3>"I am learning."</h3>
+      <span class="format-pill">FORMAT A · DISCOVERY</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Used from week 1.</em></p>
+    <p>Best for introducing a new skill or stroke. Predictable, low-pressure, lots of play. Each new piece gets named, demoed, tried slowly, then put into a game.</p>
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">Body wake-up on deck + 2 menu moves in shallow water (e.g., bobs + glides).</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Free Swim</span><span class="blk-desc">Play with a kickboard, noodle, or just splash. No goal. Just fun.</span><span class="blk-cue">"Just play."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">New Skill Preview</span><span class="blk-desc">Watched the video at home? Looked at the picture? Now we name it, demo it, try it slowly.</span><span class="blk-cue">"Watch. Then try."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Play with the New Skill</span><span class="blk-desc">Put it into a drill or game right away. Low-pressure application.</span><span class="blk-cue">"Now use it."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Drill</span><span class="blk-desc">Focused repetition. Coach guides. Nicolas practices.</span><span class="blk-cue">"Reps build it."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Favorite Game</span><span class="blk-desc">End on a high. Nicolas picks from the games list.</span><span class="blk-cue">"End on a high."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Towel, water, exit ritual (high five, "thank you").</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1 menu move.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">6 min</span><div><span class="blk-name">Free Swim</span><span class="blk-desc">Play. Goggles, kickboard, whatever feels right.</span><span class="blk-cue">"Just play."</span></div></li>
+          <li><span class="blk-time">7 min</span><div><span class="blk-name">Skill</span><span class="blk-desc">Revisit or preview. Quick.</span><span class="blk-cue">"Watch. Then try."</span></div></li>
+          <li><span class="blk-time">7 min</span><div><span class="blk-name">Play with Skill</span><span class="blk-desc">Apply it in a game.</span><span class="blk-cue">"Now use it."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Same exit ritual. Towel. Snack.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT B -->
+  <div class="format-card fmt-B">
+    <div class="format-header">
+      <h3>"I am building distance."</h3>
+      <span class="format-pill">FORMAT B · LAPS</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced around week 7.</em></p>
+    <p>For when a stroke is starting to feel real. Build laps. Build endurance. Beat your own record.</p>
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">2 menu moves. Add some streamline push-offs.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">7 min</span><div><span class="blk-name">Stroke Tune-Up</span><span class="blk-desc">Quick check on form before laps.</span><span class="blk-cue">"Get it right first."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Lap Building</span><span class="blk-desc">Short laps with rest between. "How many in a row?"</span><span class="blk-cue">"One lap at a time."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Distance Challenge</span><span class="blk-desc">Try to swim further than last time. Beat the record.</span><span class="blk-cue">"Beat the record."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Mini-Game</span><span class="blk-desc">A pool game (Sharks &amp; Minnows, dive toys, etc.). Earn the rest.</span><span class="blk-cue">"Earn the fun."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Cool Down Swim</span><span class="blk-desc">Easy freestyle or backstroke. Slow. Just floating.</span><span class="blk-cue">"Easy easy."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1–2 menu moves.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Lap Sets</span><span class="blk-desc">Short laps. Rest at the wall.</span><span class="blk-cue">"One lap at a time."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Distance Challenge</span><span class="blk-desc">Beat the daily record.</span><span class="blk-cue">"Beat the record."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Towel, water, snack.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT C -->
+  <div class="format-card fmt-C">
+    <div class="format-header">
+      <h3>"I am stronger than yesterday."</h3>
+      <span class="format-pill">FORMAT C · CHALLENGE</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced around week 27.</em></p>
+    <p>Real practice sets. Timing yourself. Wall touches. Push-off turns. The shape of a real swim workout — kid-sized.</p>
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">Menu moves + a few streamline push-offs and dolphin kicks.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Set Preview</span><span class="blk-desc">Out of the water. Walk through "today's set." See it before swimming it.</span><span class="blk-cue">"See it. Then swim it."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Drill Set</span><span class="blk-desc">Specific drills with the kickboard, pull buoy, or fins. Work one piece.</span><span class="blk-cue">"One piece at a time."</span></div></li>
+          <li><span class="blk-time">15 min</span><div><span class="blk-name">Main Set</span><span class="blk-desc">Real laps with rest. "Swim 4 laps with 30 seconds rest between." Calling laps out loud.</span><span class="blk-cue">"Real practice."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Champion Moment</span><span class="blk-desc">A favorite drill or game from earlier. Always end on a win-feeling.</span><span class="blk-cue">"End on a win."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Cool Down</span><span class="blk-desc">Easy 2 laps, light stretches, water.</span><span class="blk-cue">"Easy. Stretch. Water."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1–2 menu moves.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Drill</span><span class="blk-desc">One specific drill, repeated.</span><span class="blk-cue">"One piece at a time."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Mini Set</span><span class="blk-desc">Short main set with rests.</span><span class="blk-cue">"Real practice."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Towel, water.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT D -->
+  <div class="format-card fmt-D">
+    <div class="format-header">
+      <h3>"I am a swimmer. This is my water."</h3>
+      <span class="format-pill">FORMAT D · OWNERSHIP</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced around week 40.</em></p>
+    <p>Ownership and reflection. Nicolas chooses his warm-up moves from the menu. He picks one stroke he wants to refine. He swims a real set. And at the end, he names one win and one challenge — the metacognitive frame that real swimmers build.</p>
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up — Your Choice</span><span class="blk-desc">Nicolas picks 2 moves from the menu. He calls them out.</span><span class="blk-cue">"I pick today."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Technical Tune-Up</span><span class="blk-desc">"What do you want to work on today?" Freestyle? Kick? Breathing? He chooses.</span><span class="blk-cue">"Make my best better."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Drill Challenge</span><span class="blk-desc">A drill with one specific focus — "every kick from the hips" or "no breath for 4 strokes."</span><span class="blk-cue">"One rule. One drill."</span></div></li>
+          <li><span class="blk-time">15 min</span><div><span class="blk-name">Real Swim Set</span><span class="blk-desc">A full set with rests. Swimmer's pace. The shape of a real workout.</span><span class="blk-cue">"Swim like a swimmer."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Reflect</span><span class="blk-desc">Watch a 30-second clip Coach filmed. Name one win. Name one challenge for next time.</span><span class="blk-cue">"What did I learn?"</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Wrap Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Towel. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up — Choice</span><span class="blk-desc">Nicolas picks his moves.</span><span class="blk-cue">"I pick today."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Tune-Up</span><span class="blk-desc">One stroke he wants to work on.</span><span class="blk-cue">"Make my best better."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Real Swim</span><span class="blk-desc">A short swim set, real pace.</span><span class="blk-cue">"Swim like a swimmer."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Reflect + Wrap Up</span><span class="blk-desc">"What was your favorite part today?"</span><span class="blk-cue">"What did I learn?"</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.5rem; margin-bottom:0.6rem">The Warm-Up Menu</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">10 foundation moves. Pick 1–3 each lesson. Same names every time so they become muscle memory.</p>
+  <div class="warmup-grid">
+    <div class="warmup-item"><h4>🤸 Body Wake-Up</h4><p>On deck. Jumping jacks, arm circles, butt kicks. 30 seconds each.</p><span class="cue">"Wake the body."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=n_H_YMPlEkY" target="_blank" rel="noopener">▶ Pre-swim warm-up</a></div>
+    <div class="warmup-item"><h4>💧 Splash Wake-Up</h4><p>In the shallow end. Splash water on your face, arms, chest. Get used to the temperature.</p><span class="cue">"Hello, water."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Water entry basics</a></div>
+    <div class="warmup-item"><h4>🫧 Bobs &amp; Bubbles</h4><p>Squat down. Face under. Blow bubbles. Pop up. Breathe. Repeat 10 times.</p><span class="cue">"Bubbles out. Air in."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Bubble breathing</a></div>
+    <div class="warmup-item"><h4>⭐ Star Float</h4><p>Lie on your back. Spread arms and legs like a star. Float. Count to 10.</p><span class="cue">"Float like a star."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Back float</a></div>
+    <div class="warmup-item"><h4>🚀 Streamline Push-Offs</h4><p>Feet on the wall. Streamline shape. Push. Glide as far as you can with no kicks.</p><span class="cue">"Pencil shape. Push."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline drills</a></div>
+    <div class="warmup-item"><h4>🦵 Kickboard Kicks</h4><p>Hold the kickboard. Flutter kick across the pool. Face in the water. Bubbles out.</p><span class="cue">"Quick toes."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Kickboard drills</a></div>
+    <div class="warmup-item"><h4>🐬 Side Glides</h4><p>Push off on your side. One arm forward, one at your hip. Glide. Switch sides.</p><span class="cue">"Glide on my side."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=44Z903gdVqI" target="_blank" rel="noopener">▶ Side glide drill</a></div>
+    <div class="warmup-item"><h4>👀 Underwater Look</h4><p>Pop down. Look around. Notice the black line, the wall, the bottom. Pop up.</p><span class="cue">"See the pool world."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Underwater confidence</a></div>
+    <div class="warmup-item"><h4>🤝 Wall Holds</h4><p>Hold the gutter. Kick your legs flutter-style. Face in the water. Practice the kick before swimming.</p><span class="cue">"Practice at the wall."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Flutter at the wall</a></div>
+    <div class="warmup-item"><h4>🪞 Shadow Strokes</h4><p>On deck. Practice the stroke arm motion in slow motion. Then full speed.</p><span class="cue">"Air strokes."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Stroke practice on land</a></div>
+  </div>
+
+  <!-- 52-WEEK PROGRAM -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.6rem">The 52-Week Plan</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">A year of swimming. The format rotates. The skills build. Each week has a focus and a video. Repeat any week as needed. Skip ahead if a piece clicks fast.</p>
+
+  <!-- THE ROTATION CALENDAR -->
+  <div class="phase-header">
+    <h3>Phase 1 · Weeks 1–6 · Get comfortable</h3>
+    <p>Format A only. Daily preview. The water is your friend.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-A"><span class="wk-num">Week 1<span class="fmt-pill A">A</span></span><h4>Hello, Pool</h4><p>Walk every part. Name the wall, gutter, lanes. Splash. Float on your back.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ First swim lesson</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 2<span class="fmt-pill A">A</span></span><h4>Bubbles &amp; Bobs</h4><p>Face in. Bubbles out. Pop up. Breathe. The breathing rhythm.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Bubble breathing</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 3<span class="fmt-pill A">A</span></span><h4>Star Floats</h4><p>Front float. Back float. Be still. Trust the water.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Back float basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 4<span class="fmt-pill A">A</span></span><h4>The Streamline</h4><p>Arms up. Squeeze ears. Pencil shape. Push off the wall and glide.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline drill</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 5<span class="fmt-pill A">A</span></span><h4>Flutter Kick on Wall</h4><p>Hold the wall. Practice quick kicks from the hips. Face in the water.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Kicking drills</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 6<span class="fmt-pill A">A</span></span><h4>Kickboard Kicks</h4><p>Hold the kickboard. Kick across the pool. Face down, bubbles out.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Kickboard drills</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 2 · Weeks 7–26 · Learn the strokes</h3>
+    <p>Formats A &amp; B alternate. Build laps. Build endurance. The four strokes show up.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-A"><span class="wk-num">Week 7<span class="fmt-pill A">A</span></span><h4>Freestyle Arms</h4><p>One arm at a time. Reach far. Pull back. Like a windmill.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 8<span class="fmt-pill B">B</span></span><h4>Freestyle First Lap</h4><p>Try a full short lap. Take breaks at the wall. Just one length.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 9<span class="fmt-pill A">A</span></span><h4>Side Breathing</h4><p>Turn your head, don't lift. One ear stays in.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle breathing</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 10<span class="fmt-pill B">B</span></span><h4>Freestyle with Breath</h4><p>Put it all together — kick, pull, breathe. One lap with breathing.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 11<span class="fmt-pill A">A</span></span><h4>Backstroke Body</h4><p>Lie on your back. Eyes up. Float. Then add little flutter kicks.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Backstroke basics</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 12<span class="fmt-pill B">B</span></span><h4>Backstroke Kicks</h4><p>Float on your back. Kick across the pool. Hands at your sides.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Backstroke kicks</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 13<span class="fmt-pill A">A</span></span><h4>Backstroke Arms</h4><p>One arm at a time. Reach back. Pull. Like the freestyle, but on your back.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Backstroke arms</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 14<span class="fmt-pill B">B</span></span><h4>Backstroke Lap</h4><p>Full backstroke. Eyes up. Watch for the flags!</p><a class="wk-vid" href="https://www.youtube.com/watch?v=PCnsicdXVY0" target="_blank" rel="noopener">▶ Backstroke basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 15<span class="fmt-pill A">A</span></span><h4>Free + Back Choice</h4><p>Pick which stroke you want today. Practice the one you choose.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All 4 strokes</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 16<span class="fmt-pill B">B</span></span><h4>Lap Builder</h4><p>How many freestyle laps in a row can you do? Take breaks at the wall.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 17<span class="fmt-pill A">A</span></span><h4>Frog Kick</h4><p>Heels up. Kick out and around. Like a frog.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke kick</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 18<span class="fmt-pill B">B</span></span><h4>Frog Kick on Board</h4><p>Hold the kickboard. Frog-kick across the pool.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke kick drill</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 19<span class="fmt-pill A">A</span></span><h4>Breaststroke Arms</h4><p>Both hands together. Pull out, scoop in, shoot forward. Like a heart.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke arms</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 20<span class="fmt-pill B">B</span></span><h4>Breaststroke Glide</h4><p>Pull. Kick. GLIDE. The glide is the secret.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=9AQBWf8Aqx4" target="_blank" rel="noopener">▶ Breaststroke glide</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 21<span class="fmt-pill A">A</span></span><h4>Three-Stroke Choice</h4><p>Free, back, breast — pick your favorite of the three. Improve it.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All strokes</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 22<span class="fmt-pill B">B</span></span><h4>Mixed Lap Set</h4><p>One lap free, one lap back, one lap breast. Beat your record.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All strokes</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 23<span class="fmt-pill A">A</span></span><h4>Wall Push-Offs</h4><p>Feet on wall. Streamline. Push hard. Glide.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline drill</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 24<span class="fmt-pill B">B</span></span><h4>Open Turn</h4><p>Touch the wall, swing your feet under, push off the other way.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=KCaxZaIZYs8" target="_blank" rel="noopener">▶ Wall turn basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 25<span class="fmt-pill A">A</span></span><h4>Stroke Review</h4><p>Pick the stroke that needs the most work. Drill it.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All strokes</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 26<span class="fmt-pill B">B</span></span><h4>Summer Showdown</h4><p>Swim a 4-lap mixed challenge. Celebrate.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 3 · Weeks 27–39 · Build the swimmer</h3>
+    <p>Formats A, B, C rotate. Drills, real sets, dolphin kick, butterfly arrives.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-A"><span class="wk-num">Week 27<span class="fmt-pill A">A</span></span><h4>Dolphin Kick</h4><p>Both legs together. Whole body wave. Like a tail.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Dolphin kick</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 28<span class="fmt-pill B">B</span></span><h4>Dolphin on Back</h4><p>Practice dolphin kick on your back. Watch the wave.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Dolphin kick</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 29<span class="fmt-pill C">C</span></span><h4>First Real Set</h4><p>Format C debuts. 4 short laps with rest. Real pace.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 30<span class="fmt-pill A">A</span></span><h4>Butterfly Body Wave</h4><p>No arms yet. Just the body wave. Feel the rhythm.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Butterfly basics</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 31<span class="fmt-pill B">B</span></span><h4>Butterfly Arms</h4><p>Both arms together OVER the water. Like superhero flying.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Butterfly arms</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 32<span class="fmt-pill C">C</span></span><h4>Drill Set</h4><p>Pick one stroke. 3 drills. Repeat each.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=44Z903gdVqI" target="_blank" rel="noopener">▶ Stroke drills</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 33<span class="fmt-pill A">A</span></span><h4>Side Glide Drill</h4><p>Push off on your side. Glide far. Switch sides.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=44Z903gdVqI" target="_blank" rel="noopener">▶ Side glide drill</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 34<span class="fmt-pill B">B</span></span><h4>Bilateral Breathing</h4><p>Breathe on BOTH sides. Every 3 strokes.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Bilateral breathing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 35<span class="fmt-pill C">C</span></span><h4>4 x Lap Set</h4><p>4 laps freestyle with 30 seconds rest. The shape of a real workout.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle for kids</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 36<span class="fmt-pill A">A</span></span><h4>Dive From the Wall</h4><p>Sit on the wall. Knees bent. Arms streamline. Tip in headfirst.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ First dive basics</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 37<span class="fmt-pill B">B</span></span><h4>Streamline + Dolphin</h4><p>Push off, streamline, 5 dolphin kicks underwater, then surface.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline + dolphin</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 38<span class="fmt-pill C">C</span></span><h4>Mixed Stroke Set</h4><p>Free, back, breast, fly. One lap each. Real practice.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All 4 strokes</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 39<span class="fmt-pill A">A</span></span><h4>Stroke Review Day</h4><p>Watch yourself. Pick what to fix. Drill it.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All strokes</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 4 · Weeks 40–52 · The swimmer's year</h3>
+    <p>Formats A, B, C, D rotate. Ownership. Reflection. Real sets. The full sport.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-D"><span class="wk-num">Week 40<span class="fmt-pill D">D</span></span><h4>I Choose Today</h4><p>Format D debuts. Nicolas picks his warm-up, his stroke, his focus.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=n_H_YMPlEkY" target="_blank" rel="noopener">▶ Pre-swim warm-up</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 41<span class="fmt-pill A">A</span></span><h4>Diving from Block</h4><p>If ready, try the block. If not, the wall is fine.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Dive basics</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 42<span class="fmt-pill B">B</span></span><h4>200 Yard Swim</h4><p>8 lengths in a row, with rest only at walls. Endurance day.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Freestyle pacing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 43<span class="fmt-pill C">C</span></span><h4>Pull Buoy Drill</h4><p>Use the pull buoy. Just arms. No kicking. Feel the pull.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=44Z903gdVqI" target="_blank" rel="noopener">▶ Pull drill</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 44<span class="fmt-pill D">D</span></span><h4>Tactic: Long Strokes</h4><p>Drill with one rule: every stroke as long as possible. Less strokes per lap.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Distance per stroke</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 45<span class="fmt-pill A">A</span></span><h4>The Flip Turn</h4><p>Approach the wall. Tuck. Roll. Push. Optional skill — only when ready.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=KCaxZaIZYs8" target="_blank" rel="noopener">▶ Flip turn basics</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 46<span class="fmt-pill B">B</span></span><h4>IM Order</h4><p>Fly, back, breast, free. The medley order. One length of each.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All 4 strokes</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 47<span class="fmt-pill C">C</span></span><h4>Sprint Set</h4><p>4 x 25 yards. Rest between. As fast as you can.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Sprint freestyle</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 48<span class="fmt-pill D">D</span></span><h4>Tactic: No Breath Streak</h4><p>How far can you go without breathing? 3 strokes? 5? Don't push too hard.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Breath control</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 49<span class="fmt-pill A">A</span></span><h4>Pool Etiquette</h4><p>Lane sharing. Letting people pass. Saying "good swim."</p><a class="wk-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Lane etiquette</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 50<span class="fmt-pill B">B</span></span><h4>Open Water Prep</h4><p>Sight forward every few strokes. Like real lake/ocean swimming.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Open water sighting</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 51<span class="fmt-pill C">C</span></span><h4>Big Set with Coach</h4><p>Real swim practice. Show Coach what you've learned.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ All strokes</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 52<span class="fmt-pill D">D</span></span><h4>Swimmer's Birthday</h4><p>Year-end. Reflect: 3 favorite moments. Set a goal for Year 2. Celebrate.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=n_H_YMPlEkY" target="_blank" rel="noopener">▶ Pre-swim warm-up</a></div>
+  </div>
+
+  <!-- ADAPTATION NOTES -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.6rem">How to Use This (Notes for Grownups)</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h3>Skip, repeat, or revisit</h3>
+      <p class="summary">If a week doesn't land, repeat it next time. If it's clicking, jump ahead. The rotation is a guide, not a schedule.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⏸️</div>
+      <h3>Transitions are not interruptions</h3>
+      <p class="summary">Goggle adjustments, water breaks, the gutter rest — these are <em>built into</em> the practice. They reset attention between blocks.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Visual schedule on the swim bag</h3>
+      <p class="summary">Velcro pictures of the blocks for the day's format. Nicolas pulls them off as we finish each one.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👀</div>
+      <h3>Preview before, debrief after</h3>
+      <p class="summary">Look at the week's card on this guide before practice. Watch the linked video. Read the social story if it's a Coach day.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Film the wins</h3>
+      <p class="summary">Quick clips on the phone (deck-side, no underwater needed). Reflect block in Format D feeds off this.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗣️</div>
+      <h3>Coach alignment</h3>
+      <p class="summary">Share this with Coach. Ask them to use the same block names, the same cues, and the same exit ritual every time.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    The format is the frame. The content is the painting. The frame stays steady so the painting can be bold.
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="panel" id="games">
+  <div class="section-intro">
+    Drills make the strokes strong. Games make the spirit strong. Mix them in every practice — especially when energy is dipping or things feel hard. Some are great for two players. Others are perfect for when Alexander joins.
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-color: var(--coral); background: linear-gradient(135deg, #fef7e6, var(--cream-deep));">
+      <div class="card-icon" style="background: linear-gradient(135deg, var(--coral), var(--coral-deep))">🦈</div>
+      <h3>Sharks &amp; Minnows <span style="font-size:0.75rem; background:var(--coral); color:var(--cream); padding:0.15rem 0.5rem; border-radius:999px; font-weight:700; vertical-align:middle; margin-left:0.4rem">CLASSIC</span></h3>
+      <p class="summary">One person is the shark in the middle. Everyone else (minnows) lines up at one wall. Shark calls "minnows, swim!" — minnows try to swim across without getting tagged. Tagged = you become a shark too. Last minnow is the new shark.</p>
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:0.6rem"><strong>Why it's perfect for the brothers:</strong> built-in regulation breaks (waiting at the wall), social and silly, predictable structure with novelty, and a sibling can be the shark while the other is the minnow — then switch.</p>
+      <span class="cue">"Swim before the shark catches you."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YP_loePWun0" target="_blank" rel="noopener">▶ Sharks &amp; Minnows demo</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🟡</div>
+      <h3>Marco Polo</h3>
+      <p class="summary">"Marco" closes their eyes and tries to tag others by listening. Everyone else yells "Polo!" when "Marco" calls. The classic pool game.</p>
+      <span class="cue">"Marco! ... Polo!"</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool game basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">💎</div>
+      <h3>Dive Toys</h3>
+      <p class="summary">Throw colorful rings, sticks, or pool gems. Dive down and grab them. Builds underwater confidence. Builds breath control. Builds joy.</p>
+      <span class="cue">"Find the treasure."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Underwater confidence</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤿</div>
+      <h3>Underwater Handstands</h3>
+      <p class="summary">In shallow water, plant hands on the bottom and kick legs UP. Hold. Count. Surface. Easier in water than on land!</p>
+      <span class="cue">"Hands down. Feet up."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Pool fun</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚂</div>
+      <h3>Pool Train</h3>
+      <p class="summary">Daddy pulls Nicolas by the hands across the pool. Nicolas kicks like a flutter kick. Like a ride!</p>
+      <span class="cue">"All aboard. Kick fast."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Kicking drills</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍩</div>
+      <h3>Ring Toss</h3>
+      <p class="summary">Throw 5 dive rings. Try to retrieve them all in one breath, or in a row. How many can you grab?</p>
+      <span class="cue">"How many can I grab?"</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=ow2RoL2eEsI" target="_blank" rel="noopener">▶ Underwater drills</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚦</div>
+      <h3>Red Light, Green Light</h3>
+      <p class="summary">Daddy yells "green light" — swim. "Red light" — freeze (touch the wall or float still). Builds stop-and-start control.</p>
+      <span class="cue">"Freeze on red."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool game basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔢</div>
+      <h3>Counting Strokes</h3>
+      <p class="summary">How many strokes does it take to swim a length? Count them out loud. Try to take FEWER next lap. Long strokes win.</p>
+      <span class="cue">"Long strokes. Less counts."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Long strokes</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌊</div>
+      <h3>Make a Wave</h3>
+      <p class="summary">Everyone in the pool. Move all together — back and forth, then up and down. Make the biggest wave you can.</p>
+      <span class="cue">"All together. Big wave."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=um6lvksygb8" target="_blank" rel="noopener">▶ Pool fun</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Cooperative Lap Record</h3>
+      <p class="summary">Not a race. You and Daddy try to break your OWN team record for a relay or back-and-forth swim.</p>
+      <span class="cue">"Beat our record."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Lap practice</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎈</div>
+      <h3>Beach Ball Push</h3>
+      <p class="summary">Push a beach ball across the pool with just your face/head. No hands. Hardest part: keeping it from floating away!</p>
+      <span class="cue">"Nose pushes the ball."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Pool game basics</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h3>Hold the Streamline</h3>
+      <p class="summary">Push off the wall in streamline. Don't move. Glide as far as possible. Mark your spot. Try to beat it.</p>
+      <span class="cue">"Glide far. Don't kick."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=B9AmrMktofI" target="_blank" rel="noopener">▶ Streamline drill</a>
+    </div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">Watch fun pool games in action</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Sharks &amp; Minnows Demo</h3>
+      <p class="summary">A 1-minute video showing exactly how the game works.</p>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YP_loePWun0" target="_blank" rel="noopener">▶ Watch</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>First Lessons For Kids</h3>
+      <p class="summary">Floating, blowing bubbles, kicking — all in one short video.</p>
+      <a class="video-link" href="https://www.youtube.com/watch?v=YgZNMLXbAFY" target="_blank" rel="noopener">▶ Watch</a>
+    </div>
+  </div>
+
+  <div class="resource-block" style="background: var(--cream-deep); margin-top: 2rem;">
+    <h3>Make any drill more fun</h3>
+    <ul>
+      <li><strong>Add a story.</strong> "The freestyle is a windmill turning. The breaststroke is a frog hopping."</li>
+      <li><strong>Add silly cues.</strong> "Bubbles like a soda. Streamline like a torpedo."</li>
+      <li><strong>Add a target.</strong> A floating cone. A noodle. A toy. Aim is more fun than just swimming.</li>
+      <li><strong>Add a count-out-loud.</strong> "1!... 2!... 3!" Builds rhythm. Builds confidence.</li>
+      <li><strong>Add a victory move.</strong> Splash, big breath, secret handshake at the wall after every great length.</li>
+      <li><strong>Add music.</strong> A waterproof speaker on deck. Pick the songs. Swim to the beat.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="panel" id="story">
+  <div class="section-intro">
+    A picture story about a swim lesson. Read it with Mom or Dad before practice. Read it again whenever you want. The pictures show what to expect. The words show what to do.
+  </div>
+
+  <h2 style="margin-bottom: 1.2rem">Nicolas Goes Swimming</h2>
+
+  <div class="story-page">
+    <div class="img">🚗</div>
+    <div class="text"><span class="story-num">PAGE 1</span>Today is swim day. I get my bag — goggles, swimsuit, towel. Daddy drives me to the pool.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🚪</div>
+    <div class="text"><span class="story-num">PAGE 2</span>We walk to the locker room. I change into my swimsuit. I put my clothes in the bag.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🚿</div>
+    <div class="text"><span class="story-num">PAGE 3</span>I take a quick shower before the pool. Pool rules.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🚶</div>
+    <div class="text"><span class="story-num">PAGE 4</span>I walk on the deck. The deck is wet. I walk slowly. Walking feet only.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">👋</div>
+    <div class="text"><span class="story-num">PAGE 5</span>I see Coach. Coach says "Hi Nicolas!" I can say hi back, or wave, or smile.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">👓</div>
+    <div class="text"><span class="story-num">PAGE 6</span>I put on my goggles. I check that they're tight. Now my eyes won't sting.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🏊</div>
+    <div class="text"><span class="story-num">PAGE 7</span>I get in the pool. Feet first. The water might feel cold for one second. Then I'm in.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🤸</div>
+    <div class="text"><span class="story-num">PAGE 8</span>We warm up. I do the moves I know. Bobs. Floats. Streamline.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">📋</div>
+    <div class="text"><span class="story-num">PAGE 9</span>Coach tells me what we will do today. I listen. There's a plan. I know what's coming.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🌊</div>
+    <div class="text"><span class="story-num">PAGE 10</span>I swim. Sometimes the water goes up my nose. That's okay. I blow it out and keep going.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🎯</div>
+    <div class="text"><span class="story-num">PAGE 11</span>Coach helps me. He gives me a tip. I try again.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🎮</div>
+    <div class="text"><span class="story-num">PAGE 12</span>At the end, we play a fun game. I love this part.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🤝</div>
+    <div class="text"><span class="story-num">PAGE 13</span>When the lesson is done, I high-five Coach. I say "Thank you Coach!"</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🛁</div>
+    <div class="text"><span class="story-num">PAGE 14</span>I shower off the pool. I dry with my towel. I get dressed.</div>
+  </div>
+  <div class="story-page">
+    <div class="img">🌟</div>
+    <div class="text"><span class="story-num">PAGE 15</span>Swimming makes me strong. Swimming makes me brave. Swimming makes me happy. I am a swimmer.</div>
+  </div>
+
+  <div class="pull-quote">
+    Water in your nose is part of the swim. Bubbles out are part of the swim. Showing up is part of the swim. You belong in the water.
+  </div>
+</section>
+
+<!-- SONGS -->
+<section class="panel" id="songs">
+  <div class="section-intro">
+    Music is part of the practice. Songs help Nicolas preview what's coming, regulate his body between blocks, and celebrate the joy of a good swim. Each song below is made just for him on Suno. Tap to play. Add new ones any time.
+  </div>
+<div class="user-songs-section">
+  <button class="add-song-btn" id="add-song-btn" type="button">+ Add a Suno Song</button>
+  <div id="user-songs-list"></div>
+</div>
+
+
+  <h2 style="margin-bottom:0.4rem">Nicolas's Swim Playlist</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.5rem">Tap any song to listen. Use them before practice, between blocks, or after a great swim.</p>
+
+  <div class="card-grid">
+    <div class="card song-add">
+      <div class="card-icon" style="background:linear-gradient(135deg, var(--cream), var(--cream-deep)) !important; color:var(--pool-blue-dark); border:2px dashed var(--pool-blue);">🎵</div>
+      <h3>Make Your First Swim Song</h3>
+      <p class="summary" style="text-align:left">Make a Suno song with Nicolas whenever a moment deserves one. Some ideas:</p>
+      <ol>
+        <li>"Who is Coach" — like the tennis song. Make a song about your swim coach so the first lesson feels like seeing a friend.</li>
+        <li>"Nicolas is the Streamline King" — a song to play when streamline practice feels boring.</li>
+        <li>"Bubbles Bubbles" — a calming song for breath-control practice.</li>
+        <li>"Touch the Wall" — a victory song for the end of every set.</li>
+      </ol>
+    </div>
+    <div class="card song-add">
+      <div class="card-icon" style="background:linear-gradient(135deg, var(--cream), var(--cream-deep)) !important; color:var(--pool-blue-dark); border:2px dashed var(--pool-blue);">➕</div>
+      <h3>How to Add a New Song</h3>
+      <p class="summary" style="text-align:left">Tap the green <strong>+ Add a Suno Song</strong> button at the top of this panel. The app will save your songs right on this iPad — they'll be there next time too.</p>
+      <ol>
+        <li>Make the song on Suno together with Alexander/Nicolas.</li>
+        <li>Copy the share link from Suno (the URL of the song page).</li>
+        <li>Tap <strong>+ Add a Suno Song</strong> above.</li>
+        <li>Enter the title, paste the URL, tap Save.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">When to use the songs</h3>
+  <div class="song-uses">
+    <div class="song-use">
+      <h4>🎒 On the way to practice</h4>
+      <p>In the car. Builds anticipation. Lets the body get into "swim mode" before arrival.</p>
+    </div>
+    <div class="song-use">
+      <h4>🤸 Warm-up block</h4>
+      <p>Play a song while doing menu moves on deck. The song's length signals when warm-up is done.</p>
+    </div>
+    <div class="song-use">
+      <h4>💧 Between sets</h4>
+      <p>A 30-second song clip resets attention before moving to the next block of the lesson.</p>
+    </div>
+    <div class="song-use">
+      <h4>🏆 Champion moment</h4>
+      <p>End every Format C lesson with a song. Pair the song with the win-feeling.</p>
+    </div>
+    <div class="song-use">
+      <h4>😮‍💨 Regulation</h4>
+      <p>If a moment feels hard (cold water, water up the nose), pause and listen to a familiar song. Then come back to the pool.</p>
+    </div>
+    <div class="song-use">
+      <h4>🚗 Drive home</h4>
+      <p>Replay the song on the way home. Pairs the music with the memory of a good swim.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    A song is a feeling you can put in your pocket. Swim plus music plus rhythm plus joy — that is your sport.
+  </div>
+
+  <p style="text-align:center; margin-top:2rem; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-soft)">— Built with love for Nicolas —</p>
+</section>
+
+<!-- PARENTS / RESOURCES -->
+<section class="panel" id="parents">
+  <div class="section-intro">
+    Tools, programs, books, and communities — for the grownups supporting Nicolas's swim journey.
+  </div>
+
+  <div class="resource-block">
+    <h3>🏊 Swim Angelfish — adaptive aquatics specialists</h3>
+    <p>Swim Angelfish is the gold standard for adaptive aquatics for children with autism, ADHD, sensory processing differences, and PDA profiles. Founded by Ailene Tisser (PT) and Cindy Freedman (OT), they offer:</p>
+    <ul>
+      <li>The <strong>Autism Swim Sensory and Motor Assessment</strong> — formally identifies the underlying barriers to learning to swim</li>
+      <li>The <strong>Aquatic Readiness Assessment</strong> — identifies what a child needs before formal stroke instruction</li>
+      <li>Online courses for parents and instructors covering visual schedules, sensory regulation, and stroke teaching</li>
+      <li>A directory of certified Angelfish-trained swim instructors nationwide</li>
+    </ul>
+    <p style="margin-top:0.7rem">Their visual support library and sensory scaffolding strategies map almost exactly onto what already works for Nicolas in tennis.</p>
+    <p style="margin-top:0.7rem"><a href="https://swimwhisperers.com/" target="_blank" rel="noopener">swimwhisperers.com</a></p>
+  </div>
+
+  <div class="resource-block">
+    <h3>🌊 Beyond the Wall — Autism &amp; Aquatics</h3>
+    <p>Run by Mary Lou (special-education aquatics specialist), this organization trains lifeguards, swim instructors, and adaptive coaches in autism-informed instruction. Their <strong>"Sensory Friendly Swim"</strong> programs integrate visual cues, social stories, and predictable routines into stroke instruction.</p>
+    <p style="margin-top:0.7rem">If asking around the New England area, look for instructors with this credential.</p>
+  </div>
+
+  <div class="resource-block">
+    <h3>📍 Local options near Marion, MA</h3>
+    <ul>
+      <li><strong>YMCA Southcoast (Wareham &amp; New Bedford branches)</strong> — adaptive swim programming through their inclusive recreation track. Often paired with insurance reimbursement under therapeutic recreation.</li>
+      <li><strong>Special Olympics Massachusetts — Swimming</strong> — competitive and recreational swim for adapted athletes. Monthly meets with a no-stress, no-time-cuts ethos.</li>
+      <li><strong>Boston Children's Hospital Aquatic Therapy</strong> — for medical swim therapy under prescription, including for children with neurodevelopmental profiles.</li>
+      <li><strong>Marion's Tabor Academy pool</strong> — public hours and summer swim programs. Walk to the pool, walk home.</li>
+      <li><strong>Local private instructors</strong> — search for instructors trained by Swim Whisperers or Aquatic Therapy &amp; Rehab Institute (ATRI). Bring this guide to the first lesson and ask if they'll align with the formats and cues.</li>
+    </ul>
+  </div>
+
+  <div class="resource-block">
+    <h3>🛟 Equipment that helps</h3>
+    <ul>
+      <li><strong>Goggles that don't leak.</strong> The Aqua Sphere Kayenne Junior or Speedo Vanquisher Junior fit most kids. Try a few. The right pair changes everything.</li>
+      <li><strong>Earplugs (Mack's or Doc's Pro).</strong> Help if water in the ears is a sensory trigger.</li>
+      <li><strong>Nose clip.</strong> Some kids find water up the nose so distressing it derails the lesson. The Speedo Competition nose clip is comfortable and small.</li>
+      <li><strong>A familiar towel.</strong> A specific towel that comes to every lesson. Predictable. Soft. Comforting.</li>
+      <li><strong>A swim cap (optional).</strong> Helps with hair management and signals "swim mode" — like a uniform.</li>
+      <li><strong>A kickboard at home.</strong> Practice flutter kicks dry on the bed or living room floor. Builds muscle memory before the pool.</li>
+    </ul>
+  </div>
+
+  <div class="resource-block">
+    <h3>📺 YouTube channels worth bookmarking</h3>
+    <ul>
+      <li><strong>SwimtoFly</strong> — kid-friendly stroke tutorials, very visual</li>
+      <li><strong>MySwimPro</strong> — drill explanations, beginner-friendly</li>
+      <li><strong>Swim Like A Fish</strong> — coach training videos that translate well to parent-led practice</li>
+      <li><strong>Effortless Swimming</strong> — slow-motion stroke breakdowns</li>
+      <li><strong>Train Daly</strong> — kickboard and drill progressions</li>
+    </ul>
+  </div>
+
+  <div class="resource-block">
+    <h3>📚 Books for parents</h3>
+    <ul>
+      <li><strong><em>Teaching Swimming Fundamentals</em></strong> by David G. Thomas — the classic stroke-by-stroke guide</li>
+      <li><strong><em>The Swim Coaching Bible</em></strong> by Dick Hannula — the whole sport, parent-readable</li>
+      <li><strong><em>Total Immersion</em></strong> by Terry Laughlin — a different philosophy of swimming, very calming and process-oriented</li>
+    </ul>
+  </div>
+
+  <div class="resource-block">
+    <h3>🧠 Other Suggestions for Nicolas Specifically</h3>
+    <ul>
+      <li><strong>Pre-lesson sensory check.</strong> Goggles fit? Suit comfortable? Ear plugs in? Catch the friction before it derails the lesson.</li>
+      <li><strong>Visual schedule on the swim bag.</strong> Velcro pictures: "shower → goggles → warm up → swim → game → towel → home." Use the lesson formats as the template.</li>
+      <li><strong>Record &amp; review.</strong> Short clips on the phone (deck-side, not underwater needed). Watch together. Praise process: "I love how you remembered to blow bubbles." Pairs beautifully with how he uses Apple Clips for the Growing Me app.</li>
+      <li><strong>Build a "swim vocabulary" AAC page.</strong> Streamline, kickboard, lane, gutter, deep end, freestyle, backstroke, bubbles. Pre-teaching the words lets him understand the concepts in real time.</li>
+      <li><strong>Connect swim to a Suno song.</strong> Same workflow as tennis. Write lyrics together about the strokes, the cues, the feeling. Use it as a pre-lesson grounding ritual.</li>
+      <li><strong>Pre-lesson preview.</strong> 10 minutes before each lesson, read the social story and look at one section of this guide. Predictability lowers anxiety.</li>
+      <li><strong>Swimming &amp; CPS.</strong> Swim is full of unsolved problems — water in the nose, cold water, transitions, the deep end. Use Plan B conversations with Coach to script around the predictable hard moments.</li>
+      <li><strong>Practice dry first.</strong> Stroke arms can be practiced lying on the floor or bed. Streamline can be practiced standing. Bubbles can be practiced in the bathtub. The more pre-loaded the body memory is, the less the pool itself has to teach.</li>
+      <li><strong>Snack &amp; hydrate strategically.</strong> Given food sensitivities considerations, pre-pack a familiar safe snack and water bottle. The body needs fuel; swim isn't the time to introduce new foods.</li>
+      <li><strong>Talk to Coach about predictability.</strong> Share this guide with them. Ask if they'll use the same drill names, the same cues, and the same lesson structure each time. Variability is great later — sameness builds the foundation.</li>
+    </ul>
+  </div>
+
+  <div class="pull-quote">
+    Swimming is not just a sport. It's a 60-minute practice in self-regulation, motor planning, breath control, and joyful effort. It's also one of the most meaningful safety skills a child can have. Every lesson is a developmental gift.
+  </div>
+
+  <p style="text-align:center; margin-top:2rem; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-soft)">— Built with love for Nicolas —</p>
+</section>
+
+
+<div class="song-modal-overlay" id="song-modal" hidden>
+  <div class="song-modal-box" role="dialog" aria-modal="true" aria-labelledby="song-modal-title">
+    <h3 id="song-modal-title">Add a Suno Song</h3>
+    <label class="song-modal-label" for="song-title-input">Song Title</label>
+    <input type="text" id="song-title-input" placeholder="e.g. Hype Song" autocomplete="off">
+    <label class="song-modal-label" for="song-url-input">Suno URL</label>
+    <input type="url" id="song-url-input" placeholder="https://suno.com/s/...">
+    <p class="song-modal-hint">Paste the share link from Suno (the URL of the song page).</p>
+    <div class="song-modal-actions">
+      <button class="song-modal-btn cancel" id="song-modal-cancel" type="button">Cancel</button>
+      <button class="song-modal-btn save"   id="song-modal-save"   type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const id = t.dataset.tab;
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+</script>
+
+<script>
+(function() {
+  var STORAGE_KEY = 'songs-swim-nicolas';
+  var GRADIENT = 'linear-gradient(135deg, #4a90b8, #2c6a8d)';
+
+  function getSongs() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch(e) { return []; }
+  }
+  function saveSongs(songs) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(songs)); return true; }
+    catch(e) { alert('Could not save. Storage may be full or unavailable.'); return false; }
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function render() {
+    var container = document.getElementById('user-songs-list');
+    if (!container) return;
+    var songs = getSongs();
+    if (!songs.length) {
+      container.innerHTML = '<p class="user-songs-empty">No songs yet — tap "Add a Suno Song" to add your first one.</p>';
+      return;
+    }
+    var html = '<h3 style="margin-top:1.4rem; margin-bottom:0.6rem">Your Songs</h3>';
+    html += '<div class="card-grid">';
+    songs.forEach(function(s) {
+      html += '<div class="card song-card">';
+      html += '<div class="card-icon" style="background:' + GRADIENT + '; color:#fff">🎵</div>';
+      html += '<h3>' + esc(s.title) + '</h3>';
+      html += '<a class="play-button" href="' + esc(s.url) + '" target="_blank" rel="noopener"><span class="icon">▶</span> Play on Suno</a>';
+      html += '<button class="song-card-remove" data-id="' + esc(String(s.id)) + '" type="button">× Remove</button>';
+      html += '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+    Array.prototype.forEach.call(container.querySelectorAll('.song-card-remove'), function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('data-id');
+        var song = getSongs().filter(function(s) { return String(s.id) === id; })[0];
+        if (song && confirm('Remove "' + song.title + '"?')) {
+          saveSongs(getSongs().filter(function(s) { return String(s.id) !== id; }));
+          render();
+        }
+      });
+    });
+  }
+  function show() {
+    document.getElementById('song-title-input').value = '';
+    document.getElementById('song-url-input').value = '';
+    document.getElementById('song-modal').hidden = false;
+    setTimeout(function() {
+      var t = document.getElementById('song-title-input');
+      if (t) t.focus();
+    }, 50);
+  }
+  function hide() {
+    document.getElementById('song-modal').hidden = true;
+  }
+  function save() {
+    var title = document.getElementById('song-title-input').value.trim();
+    var url = document.getElementById('song-url-input').value.trim();
+    if (!title) { alert('Please enter a song title.'); return; }
+    if (!url) { alert('Please paste a Suno URL.'); return; }
+    if (!/^https?:\/\//i.test(url)) { alert('URL must start with http:// or https://'); return; }
+    var songs = getSongs();
+    songs.push({ id: Date.now(), title: title, url: url });
+    if (saveSongs(songs)) { hide(); render(); }
+  }
+  function init() {
+    var b = document.getElementById('add-song-btn'); if (b) b.addEventListener('click', show);
+    var c = document.getElementById('song-modal-cancel'); if (c) c.addEventListener('click', hide);
+    var s = document.getElementById('song-modal-save'); if (s) s.addEventListener('click', save);
+    var m = document.getElementById('song-modal');
+    if (m) m.addEventListener('click', function(e) { if (e.target === m) hide(); });
+    render();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
+</script>
+
+</body>
+</html>
